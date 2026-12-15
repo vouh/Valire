@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "./valire.css";
+
+@theme inline {
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}

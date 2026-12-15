@@ -1,0 +1,308 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
+
+export default function HomePage() {
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-media">
+          <Image
+            src="/images/people/cta-evening.jpg"
+            alt="Valire Group — African excellence"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: "center 18%" }}
+          />
+        </div>
+        <div className="hero-overlay" />
+        <div className="hero-content text-center">
+          <p className="hero-kicker section-label mb-5" style={{ color: "#e2b978" }}>
+            Valire Group
+          </p>
+          <h1 className="hero-title font-display mx-auto w-full max-w-4xl text-center text-[2.6rem] leading-[1.08] tracking-[0.08em] sm:text-5xl md:text-6xl lg:text-[4.75rem]">
+            Beyond Ordinary
+          </h1>
+          <p className="hero-copy mx-auto mt-5 max-w-xl text-center text-base leading-relaxed sm:text-lg">
+            A parent company for fashion, technology, and ventures still on the horizon — by design.
+          </p>
+          <div className="hero-cta mx-auto mt-9 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row">
+            <Link href="/companies" className="btn-solid w-full sm:w-auto">
+              Our Companies →
+            </Link>
+            <Link href="/contact" className="btn-ghost on-dark w-full sm:w-auto">
+              Contact Us →
+            </Link>
+          </div>
+          <Link href="/about" className="glass-play">
+            <span className="play-orb" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+            <span>Watch Our Story</span>
+          </Link>
+        </div>
+      </section>
+
+      <div className="wave-wrap" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill="var(--bg)" d="M0,64 C240,120 480,0 720,40 C960,80 1200,120 1440,48 L1440,120 L0,120 Z" />
+        </svg>
+      </div>
+
+      <section className="wave-section px-4 pb-6 sm:px-6">
+        <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-3">
+          <Reveal>
+            <article className="icon-card">
+              <div className="icon-bubble">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                </svg>
+              </div>
+              <h3>Vision</h3>
+              <p>We see beyond today to build a better tomorrow across every venture.</p>
+              <Link href="/about">Read details →</Link>
+            </article>
+          </Reveal>
+          <Reveal delay={1}>
+            <article className="icon-card">
+              <div className="icon-bubble">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M3 20l6-10 4 5 4-7 4 12H3z" />
+                </svg>
+              </div>
+              <h3>Ambition</h3>
+              <p>We pursue big goals with courage, discipline, and lasting craft.</p>
+              <Link href="/about">Read details →</Link>
+            </article>
+          </Reveal>
+          <Reveal delay={2}>
+            <article className="icon-card">
+              <div className="icon-bubble">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <path d="M12 2l2.4 7.2H22l-6 4.4 2.3 7.2L12 16.6 5.7 20.8 8 13.6 2 9.2h7.6L12 2z" />
+                </svg>
+              </div>
+              <h3>Excellence</h3>
+              <p>One standard across fashion, technology, and companies still to come.</p>
+              <Link href="/companies">Read details →</Link>
+            </article>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
+          <Reveal className="collage">
+            <Image
+              className="collage-main"
+              src="/images/people/team-collab.jpg"
+              alt="Valire team collaborating"
+              width={900}
+              height={1125}
+            />
+            <Image
+              className="collage-float"
+              src="/images/people/fashion-lead.jpg"
+              alt="African fashion leadership"
+              width={700}
+              height={933}
+            />
+            <div className="award-badge">
+              <strong>02+</strong>
+              <span>Companies under Valire</span>
+            </div>
+          </Reveal>
+          <div>
+            <Reveal>
+              <p className="section-label">Connecting Vision &amp; Value</p>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="font-display mt-3 text-3xl sm:text-4xl md:text-5xl">
+                Building people, brands &amp; lasting impact
+              </h2>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="mt-5 text-base font-medium leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                Valire Group creates exceptional companies that outlive us — uniting fashion, technology, and future
+                ventures under one standard of excellence.
+              </p>
+            </Reveal>
+            <Reveal delay={2}>
+              <ul className="check-list">
+                <li>
+                  <span className="tick" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <path d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  Independent brands with shared excellence
+                </li>
+                <li>
+                  <span className="tick" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <path d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  More ventures already on the horizon
+                </li>
+              </ul>
+            </Reveal>
+            <Reveal delay={3}>
+              <Link href="/about" className="btn-solid mt-8">
+                Discover Valire
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 md:py-20" style={{ background: "var(--bg-soft)" }}>
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 text-center md:mb-14">
+            <Reveal>
+              <p className="section-label">The Group</p>
+            </Reveal>
+            <Reveal delay={1}>
+              <h2 className="font-display mt-3 text-3xl sm:text-4xl">Our Companies</h2>
+            </Reveal>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <Reveal>
+              <article className="feature-card">
+                <div className="card-media">
+                  <Image
+                    src="/images/products/kelmon-products.jpg"
+                    alt="Kelmon Fashion beauty and fashion products"
+                    width={1200}
+                    height={800}
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: "center" }}
+                  />
+                </div>
+                <div className="p-5 sm:p-7">
+                  <p className="text-[0.65rem] font-bold tracking-[0.14em]" style={{ color: "var(--gold)" }}>
+                    A VALIRE GROUP COMPANY
+                  </p>
+                  <h3 className="font-display mt-2 text-2xl sm:text-3xl">Kelmon Fashion</h3>
+                  <p className="mt-3 text-sm font-medium leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                    Craft, presence, and modern luxury.
+                  </p>
+                  <a
+                    href="https://kelmonfashion.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-block text-sm font-bold tracking-wide"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    kelmonfashion.com →
+                  </a>
+                </div>
+              </article>
+            </Reveal>
+            <Reveal delay={1}>
+              <article className="feature-card">
+                <div className="card-media">
+                  <Image
+                    src="/images/products/spectre-products.jpg"
+                    alt="Spectre Tech products"
+                    width={1200}
+                    height={800}
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: "center" }}
+                  />
+                </div>
+                <div className="p-5 sm:p-7">
+                  <p className="text-[0.65rem] font-bold tracking-[0.14em]" style={{ color: "var(--gold)" }}>
+                    A VALIRE GROUP COMPANY
+                  </p>
+                  <h3 className="font-display mt-2 text-2xl sm:text-3xl">Spectre Tech Limited</h3>
+                  <p className="mt-3 text-sm font-medium leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                    Technology with precision and foresight.
+                  </p>
+                  <a
+                    href="https://spectretechltd.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-block text-sm font-bold tracking-wide"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    spectretechltd.com →
+                  </a>
+                </div>
+              </article>
+            </Reveal>
+          </div>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            <Reveal>
+              <div className="coming-tile">
+                <Image src="/images/people/stock-team-workshop.jpg" alt="" fill className="object-cover object-top" sizes="33vw" />
+                <div className="relative z-[1]">
+                  <p className="font-display text-xl">Coming Soon</p>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={1}>
+              <div className="coming-tile">
+                <Image src="/images/people/africa-skyline.jpg" alt="" fill className="object-cover object-top" sizes="33vw" />
+                <div className="relative z-[1]">
+                  <p className="font-display text-xl">Coming Soon</p>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={2}>
+              <div className="coming-tile">
+                <Image src="/images/people/stock-diverse-team.jpg" alt="" fill className="object-cover object-top" sizes="33vw" />
+                <div className="relative z-[1]">
+                  <p className="font-display text-xl">Coming Soon</p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+          <div className="mt-10 text-center">
+            <Link href="/coming-soon" className="btn-ghost">
+              View the Pipeline
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 md:py-16">
+        <Reveal>
+          <div className="cta-banner mx-auto max-w-7xl">
+            <Image
+              src="/images/people/team-boardroom.jpg"
+              alt="Valire Group leadership team"
+              fill
+              className="object-cover"
+              style={{ objectPosition: "center 20%" }}
+              sizes="100vw"
+            />
+            <div className="cta-veil" />
+            <div className="cta-inner mx-auto max-w-2xl">
+              <p className="section-label mb-3" style={{ color: "#e2b978" }}>
+                Valire Group
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl">Beyond Ordinary. Enduring impact.</h2>
+              <p className="mx-auto mt-4 max-w-lg text-white/90">
+                One group. Limitless possibilities. Let’s build what comes next.
+              </p>
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Link href="/contact" className="btn-solid">
+                  Get Started →
+                </Link>
+                <Link href="/about" className="btn-ghost on-dark">
+                  Learn More →
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    </>
+  );
+}
