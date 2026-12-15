@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Companies | Valire Group</title>
+    <meta name="description" content="Kelmon Fashion, Spectre Tech Limited, and more Valire Group ventures." />
+    <meta name="theme-color" content="#f7f4ef" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem("valire-theme-v") !== "2") { localStorage.setItem("valire-theme", "light"); localStorage.setItem("valire-theme-v", "2"); } var t = localStorage.getItem("valire-theme"); document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" href="../assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { theme: { extend: { fontFamily: { display: ["Cormorant Garamond", "Georgia", "serif"], sans: ["Outfit", "system-ui", "sans-serif"] } } } };
+    </script>
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <div class="page-loader" aria-hidden="true"><span class="font-display tracking-[0.06em] text-sm" style="color: var(--gold)">VALIRE</span></div>
+    <header class="site-header">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 md:px-8 md:py-4">
+        <a href="/" class="logo-wrap shrink-0" aria-label="Valire Group home"><img src="../assets/logo-wordmark-dark.svg" alt="Valire Group" class="logo-on-light" /><img src="../assets/logo-wordmark-light.svg" alt="" class="logo-on-dark" aria-hidden="true" /></a>
+        <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+          <a data-nav href="/" class="nav-link">Home</a>
+          <a data-nav href="/about" class="nav-link">About</a>
+          <a data-nav href="/companies" class="nav-link">Companies</a>
+          <a data-nav href="/coming-soon" class="nav-link">Coming Soon</a>
+          <a data-nav href="/contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme">
+            <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 14.5A8.5 8.5 0 1110.5 3 7 7 0 0021 14.5z" /></svg>
+            <svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+          </button>
+          <a href="/contact" class="btn-solid hidden !min-h-10 !px-4 !text-[0.62rem] sm:inline-flex">Connect</a>
+          <button type="button" class="icon-btn lg:hidden" data-nav-toggle aria-expanded="false" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </div>
+      </div>
+      <div data-mobile-nav class="mobile-nav lg:hidden">
+        <button type="button" class="absolute right-4 top-4 icon-btn" data-nav-toggle aria-label="Close menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+        <nav class="mt-4 flex flex-col gap-6" aria-label="Mobile">
+          <a data-nav href="/" class="nav-link text-base">Home</a>
+          <a data-nav href="/about" class="nav-link text-base">About</a>
+          <a data-nav href="/companies" class="nav-link text-base">Companies</a>
+          <a data-nav href="/coming-soon" class="nav-link text-base">Coming Soon</a>
+          <a data-nav href="/contact" class="nav-link text-base">Contact</a>
+        </nav>
+        <a href="/contact" class="btn-solid mt-10 w-full">Connect</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero-bg">
+          <img src="../images/people/africa-skyline.jpg" alt="African enterprise horizon" width="2000" height="1200" fetchpriority="high" />
+        </div>
+        <div class="page-hero-overlay"></div>
+        <p class="section-label reveal">The Portfolio</p>
+        <h1 class="reveal reveal-delay-1 font-display mt-3 text-3xl tracking-[0.05em] sm:text-4xl md:text-5xl">COMPANIES</h1>
+      </section>
+
+      <section class="px-4 py-14 sm:px-6 md:py-20">
+        <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 md:items-center">
+          <div class="img-frame split-media reveal order-2 overflow-hidden rounded-2xl md:order-1">
+            <img src="../images/products/kelmon-boutique.jpg" alt="Kelmon Fashion products" loading="lazy" style="object-position: center" />
+          </div>
+          <div class="order-1 md:order-2">
+            <p class="text-[0.6rem] tracking-[0.04em]" style="color: var(--gold)">A VALIRE GROUP COMPANY</p>
+            <h2 class="font-display mt-3 text-2xl tracking-[0.04em] sm:text-3xl">KELMON FASHION</h2>
+            <p class="mt-5 text-sm font-medium leading-relaxed" style="color: var(--text-muted)">Modern luxury fashion with intentional craft — designed to elevate presence.</p>
+            <a href="https://kelmonfashion.com" target="_blank" rel="noopener" class="btn-solid mt-8">Visit kelmonfashion.com</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="px-4 pb-14 sm:px-6 md:pb-20" style="background: var(--bg-soft)">
+        <div class="mx-auto grid max-w-7xl gap-10 py-14 md:grid-cols-2 md:items-center md:py-20">
+          <div>
+            <p class="text-[0.6rem] tracking-[0.04em]" style="color: var(--gold)">A VALIRE GROUP COMPANY</p>
+            <h2 class="font-display mt-3 text-2xl tracking-[0.08em] sm:text-3xl">SPECTRE TECH LIMITED</h2>
+            <p class="mt-5 text-sm font-medium leading-relaxed" style="color: var(--text-muted)">Technology products and platforms engineered to scale with purpose.</p>
+            <a href="https://spectretechltd.com" target="_blank" rel="noopener" class="btn-solid mt-8">Visit spectretechltd.com</a>
+          </div>
+          <div class="img-frame split-media reveal overflow-hidden rounded-2xl">
+            <img src="../images/products/spectre-hardware.jpg" alt="Spectre Tech products" loading="lazy" style="object-position: center" />
+          </div>
+        </div>
+      </section>
+
+      <section class="px-4 py-16 text-center sm:px-6">
+        <p class="section-label reveal">The Horizon</p>
+        <h2 class="reveal reveal-delay-1 font-display mt-3 text-2xl tracking-[0.03em] sm:text-3xl">MORE COMPANIES ARE COMING</h2>
+        <a href="/coming-soon" class="btn-ghost reveal reveal-delay-2 mt-8">See What's Coming</a>
+      </section>
+    </main>
+
+    <footer class="site-footer px-4 py-12 sm:px-6">
+      <div class="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 md:grid-cols-3">
+        <div>
+          <div class="logo-wrap"><img src="../assets/logo-wordmark-dark.svg" alt="Valire Group" class="logo-on-light" /><img src="../assets/logo-wordmark-light.svg" alt="" class="logo-on-dark" aria-hidden="true" /></div>
+          <p class="mt-4 max-w-xs text-sm font-medium" style="color: var(--text-muted)">Beyond Ordinary. One group. Limitless possibilities.</p>
+        </div>
+        <div>
+          <p class="section-label mb-4">Explore</p>
+          <div class="flex flex-col gap-2">
+            <a href="/about" class="footer-link">About</a>
+            <a href="/companies" class="footer-link">Companies</a>
+            <a href="/coming-soon" class="footer-link">Coming Soon</a>
+            <a href="/contact" class="footer-link">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="section-label mb-4">Companies</p>
+          <div class="flex flex-col gap-2">
+            <a href="https://kelmonfashion.com" class="footer-link" target="_blank" rel="noopener">Kelmon Fashion</a>
+            <a href="https://spectretechltd.com" class="footer-link" target="_blank" rel="noopener">Spectre Tech Limited</a>
+          </div>
+        </div>
+      </div>
+      <div class="gold-line mx-auto mt-10 max-w-7xl"></div>
+      <p class="mt-6 text-center text-[0.62rem] tracking-[0.06em]" style="color: var(--text-muted)">© <span data-year></span> VALIRE GROUP. ALL RIGHTS RESERVED.</p>
+    </footer>
+    <script src="../js/main.js"></script>
+  </body>
+</html>

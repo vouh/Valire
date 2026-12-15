@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none" role="img" aria-label="Valire Group">
+  <text x="0" y="28" fill="#F3E9DC" font-family="Cinzel, Georgia, serif" font-size="22" letter-spacing="6" font-weight="500">VALIRE</text>
+  <line x1="0" y1="36" x2="28" y2="36" stroke="#B28D63" stroke-width="1"/>
+  <text x="36" y="40" fill="#B28D63" font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="8" letter-spacing="4.5" font-weight="500">GROUP</text>
+  <line x1="92" y1="36" x2="120" y2="36" stroke="#B28D63" stroke-width="1"/>
+</svg>
