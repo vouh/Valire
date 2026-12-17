@@ -19,7 +19,9 @@ export function PageHero({ label, title, image, alt }: PageHeroProps) {
         <p className="section-label">{label}</p>
       </Reveal>
       <Reveal delay={1}>
-        <h1 className="font-display mt-3 text-3xl tracking-[0.08em] sm:text-4xl md:text-5xl">{title}</h1>
+        <h1 className="font-display mt-3 text-[1.85rem] leading-tight tracking-[0.08em] sm:text-4xl md:text-5xl">
+          {title}
+        </h1>
       </Reveal>
     </section>
   );

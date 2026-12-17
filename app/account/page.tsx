@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { SignOutButton } from "@/components/auth/SignOutButton";
@@ -24,6 +25,12 @@ export default async function AccountPage() {
     redirect("/login?next=/account");
   }
 
+  const supabase = await createClient();
+  const { data: profile } = await supabase.from("profiles")
+    .select("avatar_url, role")
+    .eq("id", user.id)
+    .maybeSingle();
+
   const fullName =
     (typeof user.user_metadata?.full_name === "string" && user.user_metadata.full_name) ||
     user.email?.split("@")[0] ||
@@ -32,7 +39,10 @@ export default async function AccountPage() {
   return (
     <section className="min-h-[70svh] px-4 pb-20 pt-28 sm:px-6">
       <div className="mx-auto max-w-3xl">
-        <p className="section-label">Account</p>
+        <p className="section-label">Account · {profile?.role || "user"}</p>
+        {profile?.avatar_url ? (
+          <Image src={profile.avatar_url} alt={`${fullName} profile`} width={96} height={96} unoptimized className="mt-4 size-24 rounded-full object-cover" />
+        ) : null}
         <h1 className="font-display mt-3 text-4xl tracking-[0.04em] sm:text-5xl">Welcome, {fullName}</h1>
         <p className="mt-4 text-sm font-medium" style={{ color: "var(--text-muted)" }}>
           You are signed in with Supabase Auth.

@@ -17,10 +17,10 @@ export default function ContactPage() {
         alt="Connect with Valire"
       />
 
-      <section className="px-4 py-14 sm:px-6 md:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2">
+      <section className="px-4 py-12 sm:px-6 sm:py-14 md:py-20">
+        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 md:gap-10">
           <div>
-            <h2 className="font-display text-2xl tracking-[0.03em]">LET&apos;S BUILD</h2>
+            <h2 className="font-display text-[1.65rem] tracking-[0.03em] sm:text-2xl">LET&apos;S BUILD</h2>
             <p className="mt-5 text-sm font-medium leading-relaxed" style={{ color: "var(--text-muted)" }}>
               Partnerships, introductions, and conversations that meet the Valire standard.
             </p>

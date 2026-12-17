@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { PageLoader } from "@/components/PageLoader";
+import { SiteChrome } from "@/components/SiteChrome";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -38,6 +36,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#f7f4ef",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 const themeInit = `
@@ -60,10 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body className="font-sans antialiased">
-        <PageLoader />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

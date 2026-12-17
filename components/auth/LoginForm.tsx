@@ -61,7 +61,7 @@ export function LoginForm({ nextPath = "/account" }: LoginFormProps) {
           <label className="section-label" htmlFor="password">
             Password
           </label>
-          <Link href="/login" className="text-[0.65rem] tracking-[0.08em] uppercase" style={{ color: "var(--text-muted)" }}>
+          <Link href="/forgot-password" className="text-[0.65rem] tracking-[0.08em] uppercase" style={{ color: "var(--text-muted)" }}>
             Forgot?
           </Link>
         </div>

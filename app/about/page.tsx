@@ -19,14 +19,14 @@ export default function AboutPage() {
         alt="Valire Group leadership"
       />
 
-      <section className="px-4 py-14 sm:px-6 md:py-20">
+      <section className="px-4 py-12 sm:px-6 sm:py-14 md:py-20">
         <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 md:items-center">
           <div>
             <Reveal>
               <p className="section-label">Our Name</p>
             </Reveal>
             <Reveal delay={1}>
-              <h2 className="font-display mt-3 text-3xl tracking-[0.05em]">VALIRE</h2>
+              <h2 className="font-display mt-3 text-[1.85rem] tracking-[0.05em] sm:text-3xl">VALIRE</h2>
             </Reveal>
             <Reveal delay={2}>
               <p className="mt-5 text-sm font-medium leading-relaxed sm:text-base" style={{ color: "var(--text-muted)" }}>
@@ -43,8 +43,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6" style={{ background: "var(--bg-soft)" }}>
-        <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-3">
+      <section className="px-4 py-12 sm:px-6 sm:py-14" style={{ background: "var(--bg-soft)" }}>
+        <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           <Reveal>
             <div className="feature-card p-6">
               <p className="section-label">Purpose</p>
@@ -96,7 +96,7 @@ export default function AboutPage() {
               <h2 className="font-display mt-3 text-2xl sm:text-3xl">Built for people, brands &amp; continents</h2>
             </Reveal>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {(
               [
                 ["/images/people/stock-african-woman-portrait.jpg", "African leadership"],
@@ -107,7 +107,7 @@ export default function AboutPage() {
             ).map(([src, alt], i) => (
               <Reveal key={src} delay={i === 1 || i === 2 ? (i as 1 | 2) : undefined}>
                 <div className="img-frame overflow-hidden rounded-2xl" style={{ aspectRatio: "3/4" }}>
-                  <Image src={src} alt={alt} fill className="object-cover object-top" sizes="25vw" />
+                  <Image src={src} alt={alt} fill className="object-cover object-top" sizes="(max-width:1024px) 50vw, 25vw" />
                 </div>
               </Reveal>
             ))}

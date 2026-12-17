@@ -16,7 +16,7 @@ export default async function SignupPage({ searchParams }: SignupPageProps) {
   const params = await searchParams;
 
   return (
-    <section className="relative min-h-[100svh] px-4 pb-16 pt-28 sm:px-6">
+    <section className="relative min-h-[100svh] px-4 pb-16 pt-24 sm:px-6 sm:pt-28">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <Image
           src="/images/people/team-boardroom.jpg"

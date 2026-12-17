@@ -1,8 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { companyLinkLabel, getCompanies, isRemoteImage } from "@/lib/companies";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+const COMING_PLACEHOLDERS = [
+  "/images/people/stock-team-workshop.jpg",
+  "/images/people/africa-skyline.jpg",
+  "/images/people/stock-diverse-team.jpg",
+] as const;
+
+export default async function HomePage() {
+  const [activeCompanies, pipelineCompanies] = await Promise.all([
+    getCompanies({ status: "active" }),
+    getCompanies({ status: "coming_soon" }),
+  ]);
+
+  const comingTiles =
+    pipelineCompanies.length > 0
+      ? pipelineCompanies.slice(0, 6).map((company) => ({
+          key: company.id,
+          src: company.image_url || COMING_PLACEHOLDERS[0],
+          label: company.name,
+        }))
+      : COMING_PLACEHOLDERS.map((src, i) => ({
+          key: `placeholder-${i}`,
+          src,
+          label: "Coming Soon",
+        }));
+
   return (
     <>
       <section className="hero">
@@ -22,17 +49,17 @@ export default function HomePage() {
           <p className="hero-kicker section-label mb-5" style={{ color: "#e2b978" }}>
             Valire Group
           </p>
-          <h1 className="hero-title font-display mx-auto w-full max-w-4xl text-center text-[2.6rem] leading-[1.08] tracking-[0.08em] sm:text-5xl md:text-6xl lg:text-[4.75rem]">
+          <h1 className="hero-title font-display mx-auto w-full max-w-4xl text-center text-[2.2rem] leading-[1.08] tracking-[0.06em] sm:text-5xl md:text-6xl lg:text-[4.75rem]">
             Beyond Ordinary
           </h1>
-          <p className="hero-copy mx-auto mt-5 max-w-xl text-center text-base leading-relaxed sm:text-lg">
+          <p className="hero-copy mx-auto mt-4 max-w-xl text-center text-[0.95rem] leading-relaxed sm:mt-5 sm:text-lg">
             A parent company for fashion, technology, and ventures still on the horizon — by design.
           </p>
-          <div className="hero-cta mx-auto mt-9 flex w-full max-w-md flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row">
-            <Link href="/companies" className="btn-solid w-full sm:w-auto">
+          <div className="hero-cta mx-auto mt-7 flex w-full max-w-sm flex-col items-stretch justify-center gap-3 sm:mt-9 sm:max-w-none sm:flex-row sm:items-center">
+            <Link href="/companies" className="btn-solid">
               Our Companies →
             </Link>
-            <Link href="/contact" className="btn-ghost on-dark w-full sm:w-auto">
+            <Link href="/contact" className="btn-ghost on-dark">
               Contact Us →
             </Link>
           </div>
@@ -54,7 +81,7 @@ export default function HomePage() {
       </div>
 
       <section className="wave-section px-4 pb-6 sm:px-6">
-        <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           <Reveal>
             <article className="icon-card">
               <div className="icon-bubble">
@@ -95,8 +122,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 md:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2 md:gap-14">
+      <section className="px-4 py-12 sm:px-6 sm:py-14 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 md:grid-cols-2 md:gap-14">
           <Reveal className="collage">
             <Image
               className="collage-main"
@@ -122,7 +149,7 @@ export default function HomePage() {
               <p className="section-label">Connecting Vision &amp; Value</p>
             </Reveal>
             <Reveal delay={1}>
-              <h2 className="font-display mt-3 text-3xl sm:text-4xl md:text-5xl">
+              <h2 className="font-display mt-3 text-[1.85rem] leading-tight sm:text-4xl md:text-5xl">
                 Building people, brands &amp; lasting impact
               </h2>
             </Reveal>
@@ -161,107 +188,85 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 md:py-20" style={{ background: "var(--bg-soft)" }}>
+      <section className="px-4 py-12 sm:px-6 sm:py-14 md:py-20" style={{ background: "var(--bg-soft)" }}>
         <div className="mx-auto max-w-7xl">
-          <div className="mb-10 text-center md:mb-14">
+          <div className="mb-8 text-center md:mb-14">
             <Reveal>
               <p className="section-label">The Group</p>
             </Reveal>
             <Reveal delay={1}>
-              <h2 className="font-display mt-3 text-3xl sm:text-4xl">Our Companies</h2>
+              <h2 className="font-display mt-3 text-[1.85rem] sm:text-4xl">Our Companies</h2>
             </Reveal>
           </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            <Reveal>
-              <article className="feature-card">
-                <div className="card-media">
-                  <Image
-                    src="/images/products/kelmon-products.jpg"
-                    alt="Kelmon Fashion beauty and fashion products"
-                    width={1200}
-                    height={800}
-                    className="h-full w-full object-cover"
-                    style={{ objectPosition: "center" }}
-                  />
-                </div>
-                <div className="p-5 sm:p-7">
-                  <p className="text-[0.65rem] font-bold tracking-[0.14em]" style={{ color: "var(--gold)" }}>
-                    A VALIRE GROUP COMPANY
-                  </p>
-                  <h3 className="font-display mt-2 text-2xl sm:text-3xl">Kelmon Fashion</h3>
-                  <p className="mt-3 text-sm font-medium leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                    Craft, presence, and modern luxury.
-                  </p>
-                  <a
-                    href="https://kelmonfashion.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-block text-sm font-bold tracking-wide"
-                    style={{ color: "var(--gold)" }}
-                  >
-                    kelmonfashion.com →
-                  </a>
-                </div>
-              </article>
-            </Reveal>
-            <Reveal delay={1}>
-              <article className="feature-card">
-                <div className="card-media">
-                  <Image
-                    src="/images/products/spectre-products.jpg"
-                    alt="Spectre Tech products"
-                    width={1200}
-                    height={800}
-                    className="h-full w-full object-cover"
-                    style={{ objectPosition: "center" }}
-                  />
-                </div>
-                <div className="p-5 sm:p-7">
-                  <p className="text-[0.65rem] font-bold tracking-[0.14em]" style={{ color: "var(--gold)" }}>
-                    A VALIRE GROUP COMPANY
-                  </p>
-                  <h3 className="font-display mt-2 text-2xl sm:text-3xl">Spectre Tech Limited</h3>
-                  <p className="mt-3 text-sm font-medium leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                    Technology with precision and foresight.
-                  </p>
-                  <a
-                    href="https://spectretechltd.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-block text-sm font-bold tracking-wide"
-                    style={{ color: "var(--gold)" }}
-                  >
-                    spectretechltd.com →
-                  </a>
-                </div>
-              </article>
-            </Reveal>
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
+            {activeCompanies.length === 0 ? (
+              <p className="md:col-span-2 text-center text-sm" style={{ color: "var(--text-muted)" }}>
+                Companies will appear here once published from admin.
+              </p>
+            ) : (
+              activeCompanies.map((company, i) => {
+                const linkLabel = companyLinkLabel(company.website);
+                const imageSrc = company.image_url || "/images/products/kelmon-products.jpg";
+                return (
+                  <Reveal key={company.id} delay={i % 3 === 0 ? undefined : ((i % 3) as 1 | 2)}>
+                    <article className="feature-card">
+                      <div className="card-media">
+                        <Image
+                          src={imageSrc}
+                          alt={company.name}
+                          width={1200}
+                          height={800}
+                          className="h-full w-full object-cover"
+                          style={{ objectPosition: "center" }}
+                          unoptimized={isRemoteImage(imageSrc)}
+                        />
+                      </div>
+                      <div className="p-5 sm:p-7">
+                        <p className="text-[0.65rem] font-bold tracking-[0.14em]" style={{ color: "var(--gold)" }}>
+                          A VALIRE GROUP COMPANY
+                        </p>
+                        <h3 className="font-display mt-2 text-2xl sm:text-3xl">{company.name}</h3>
+                        {company.tagline ? (
+                          <p className="mt-3 text-sm font-medium leading-relaxed" style={{ color: "var(--text-muted)" }}>
+                            {company.tagline}
+                          </p>
+                        ) : null}
+                        {company.website && linkLabel ? (
+                          <a
+                            href={company.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-5 inline-block text-sm font-bold tracking-wide"
+                            style={{ color: "var(--gold)" }}
+                          >
+                            {linkLabel} →
+                          </a>
+                        ) : null}
+                      </div>
+                    </article>
+                  </Reveal>
+                );
+              })
+            )}
           </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
-            <Reveal>
-              <div className="coming-tile">
-                <Image src="/images/people/stock-team-workshop.jpg" alt="" fill className="object-cover object-top" sizes="33vw" />
-                <div className="relative z-[1]">
-                  <p className="font-display text-xl">Coming Soon</p>
+          <div className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            {comingTiles.map((tile, i) => (
+              <Reveal key={tile.key} delay={i % 3 === 0 ? undefined : ((i % 3) as 1 | 2)}>
+                <div className={`coming-tile min-h-[10.5rem] ${i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
+                  <Image
+                    src={tile.src}
+                    alt=""
+                    fill
+                    className="object-cover object-top"
+                    sizes="(max-width:640px) 100vw, 33vw"
+                    unoptimized={isRemoteImage(tile.src)}
+                  />
+                  <div className="relative z-[1]">
+                    <p className="font-display text-xl">{tile.label}</p>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-            <Reveal delay={1}>
-              <div className="coming-tile">
-                <Image src="/images/people/africa-skyline.jpg" alt="" fill className="object-cover object-top" sizes="33vw" />
-                <div className="relative z-[1]">
-                  <p className="font-display text-xl">Coming Soon</p>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delay={2}>
-              <div className="coming-tile">
-                <Image src="/images/people/stock-diverse-team.jpg" alt="" fill className="object-cover object-top" sizes="33vw" />
-                <div className="relative z-[1]">
-                  <p className="font-display text-xl">Coming Soon</p>
-                </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            ))}
           </div>
           <div className="mt-10 text-center">
             <Link href="/coming-soon" className="btn-ghost">
@@ -271,7 +276,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="px-4 py-14 sm:px-6 md:py-16">
+      <section className="px-4 py-12 sm:px-6 md:py-16">
         <Reveal>
           <div className="cta-banner mx-auto max-w-7xl">
             <Image
@@ -287,11 +292,13 @@ export default function HomePage() {
               <p className="section-label mb-3" style={{ color: "#e2b978" }}>
                 Valire Group
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl">Beyond Ordinary. Enduring impact.</h2>
-              <p className="mx-auto mt-4 max-w-lg text-white/90">
+              <h2 className="font-display text-[1.85rem] leading-tight sm:text-4xl md:text-5xl">
+                Beyond Ordinary. Enduring impact.
+              </h2>
+              <p className="mx-auto mt-4 max-w-lg text-sm text-white/90 sm:text-base">
                 One group. Limitless possibilities. Let’s build what comes next.
               </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="mt-7 flex w-full max-w-sm flex-col items-stretch gap-3 sm:mx-auto sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:justify-center">
                 <Link href="/contact" className="btn-solid">
                   Get Started →
                 </Link>
