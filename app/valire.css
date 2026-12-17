@@ -1102,3 +1102,126 @@ textarea.form-field {
 .site-header > .mx-auto {
   padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
 }
+
+/* PWA install promo */
+.pwa-promo {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 1rem 1.05rem;
+  border-radius: 1.15rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 48px rgba(26, 18, 14, 0.18);
+  color: var(--text);
+  animation: pwaSlideUp 0.45s var(--ease-out);
+}
+
+@keyframes pwaSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pwa-promo-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.pwa-promo-close:hover {
+  color: var(--text);
+  background: var(--bg-soft);
+}
+
+.pwa-promo-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-right: 1.5rem;
+}
+
+.pwa-promo-mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--bg-soft);
+}
+
+.pwa-promo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pwa-promo-title {
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.pwa-promo-text {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.pwa-promo-install {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(154, 107, 53, 0.28);
+}
+
+.pwa-promo-install:hover:not(:disabled) {
+  background: var(--gold-dark);
+}
+
+.pwa-promo-install:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+@media (min-width: 640px) {
+  .pwa-promo {
+    left: auto;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: min(22rem, calc(100vw - 2rem));
+  }
+}

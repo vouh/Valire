@@ -23,12 +23,23 @@ export const metadata: Metadata = {
   },
   description:
     "Valire Group is a parent company building exceptional businesses across fashion, technology, and industries yet to come.",
+  applicationName: "Valire",
+  appleWebApp: {
+    capable: true,
+    title: "Valire",
+    statusBarStyle: "default",
+  },
+  formatDetection: {
+    telephone: false,
+  },
   manifest: "/site.webmanifest",
   icons: {
     icon: [
       { url: "/assets/favicon.ico" },
       { url: "/assets/favicon-16.png", sizes: "16x16", type: "image/png" },
       { url: "/assets/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/assets/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/assets/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     apple: "/assets/apple-touch-icon.png",
   },
